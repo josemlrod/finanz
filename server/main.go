@@ -15,17 +15,36 @@ type WeeklySummary struct {
 	LastSyncedAt        string `json:"last_synced_at"`
 }
 
+func calculateAllowance(budget, spent, daysLeft int) (remaining, allowance int) {
+	remaining = budget - spent
+	overspent := remaining < 0
+	noDaysLeft := daysLeft <= 0
+
+	if overspent || noDaysLeft {
+		return
+	}
+
+	allowance = remaining / daysLeft
+	return
+}
+
 func healthHandler(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("ok"))
 }
 
 func weekHandler(w http.ResponseWriter, r *http.Request) {
+	budget := 50000
+	spent := 31600
+	daysLeft := 4
+
+	remaining, allowance := calculateAllowance(budget, spent, daysLeft)
+
 	weeklySummary := WeeklySummary{
-		BudgetCents:         50000,
-		SpentCents:          31600,
-		RemainingCents:      18400,
-		DailyAllowanceCents: 4600,
+		BudgetCents:         budget,
+		SpentCents:          spent,
+		RemainingCents:      remaining,
+		DailyAllowanceCents: allowance,
 		LastSyncedAt:        "2026-12-21T06:00:00Z",
 	}
 
