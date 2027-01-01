@@ -2,6 +2,8 @@
 
 Clerk-authenticated personal finance dashboard with per-user data isolation. Links Items through [Plaid](https://plaid.com) and derives month-over-month spending views from Transactions synchronized with Plaid's cursor-based protocol. Supports Plaid Sandbox and production through `PLAID_ENV`; `.env.example` defaults to Sandbox. A Clerk allowlist can restrict a deployment to one user.
 
+The separate [Go weekly summary API](server/README.md) uses fictional transactions. Its README covers the spending rules and [Go learning notes](server/README.md#go-learning-notes).
+
 ## Stack
 
 | Layer                     | Choice                                                                      |
